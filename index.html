@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cờ Cá Ngựa</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/board.css"><link rel="stylesheet" href="css/animation.css">
+</head><body><main id="app">
+<section id="s-menu" class="screen active"><div class="center">
+ <h1 class="logo">CỜ CÁ NGỰA</h1><p class="sub">Ludo kiểu Việt, chơi ngay trên trình duyệt</p>
+ <button class="btn big hidden" id="btn-continue">Tiếp tục trận đang chơi</button>
+ <button class="btn big" data-go="mode">Chơi ngay</button>
+ <button class="btn" data-go="rules">Hướng dẫn</button>
+ <button class="btn" data-go="settings">Cài đặt</button>
+ <button class="btn" data-go="about">Giới thiệu</button></div></section>
+
+<section id="s-mode" class="screen"><div class="center"><h2>Chọn chế độ</h2>
+ <button class="btn big" data-mode="1">1 người chơi (với máy)</button>
+ <button class="btn big" data-mode="2">2 người chơi</button>
+ <button class="btn big" data-mode="3">3 người chơi</button>
+ <button class="btn big" data-mode="4">4 người chơi</button>
+ <button class="btn ghost" data-go="menu">Quay lại</button></div></section>
+
+<section id="s-setup" class="screen"><div class="center"><h2>Thiết lập người chơi</h2>
+ <div id="setup-extra"></div><div id="setup-rows"></div>
+ <button class="btn big" id="btn-start">Bắt đầu</button>
+ <button class="btn ghost" data-go="mode">Quay lại</button></div></section>
+
+<section id="s-rules" class="screen"><div class="center text"><h2>Hướng dẫn</h2>
+ <ul>
+ <li>Mỗi người có 4 quân. Đưa cả 4 quân về đích trước để thắng.</li>
+ <li>Quân trong chuồng cần tung được <b>6</b> để ra ô xuất phát.</li>
+ <li>Tung 6 được thêm một lượt.</li>
+ <li>Quân đi theo chiều kim đồng hồ, rồi rẽ vào đường về đích của màu mình.</li>
+ <li>Đến đúng ô đã có quân đối phương (không phải ô an toàn) thì đá quân đó về chuồng. Nếu có nhiều quân đối phương trên ô, tất cả bị đá.</li>
+ <li>Ô xuất phát và ô ★ là ô an toàn: không bị đá. Quân cùng màu đứng chung ô được.</li>
+ <li>Phải tung <b>đúng</b> số bước còn thiếu mới vào được đích; không đi quá.</li>
+ <li>Không có nước đi hợp lệ thì tự động qua lượt. Nếu chỉ có một nước đi, game tự đi cho bạn.</li></ul>
+ <button class="btn" data-go="menu">Quay lại</button></div></section>
+
+<section id="s-settings" class="screen"><div class="center"><h2>Cài đặt</h2>
+ <label class="row"><input type="checkbox" id="opt-sound" checked> Bật âm thanh</label>
+ <button class="btn" data-go="menu">Quay lại</button></div></section>
+
+<section id="s-about" class="screen"><div class="center text"><h2>Giới thiệu</h2>
+ <p>Cờ Cá Ngựa viết bằng HTML5, CSS3 và JavaScript thuần. Không cần máy chủ, chạy được trên GitHub Pages.</p>
+ <button class="btn" data-go="menu">Quay lại</button></div></section>
+
+<section id="s-game" class="screen"><div class="game">
+ <div class="side" id="players"></div>
+ <div class="boardwrap"><div id="board"></div></div>
+ <div class="side">
+  <div id="turn" class="turn"></div>
+  <div id="dice" class="dice"></div>
+  <button class="btn big" id="btn-roll">Tung xúc xắc</button>
+  <div id="msg" class="msg"></div>
+  <div class="ctrl"><button class="btn sm" id="btn-pause">Tạm dừng</button><button class="btn sm" id="btn-restart">Chơi lại</button><button class="btn sm" id="btn-menu">Menu</button><button class="btn sm" id="btn-snd">🔊</button></div>
+  <ol id="log" class="log"></ol></div>
+</div></section>
+<div id="overlay" class="overlay hidden"></div>
+</main>
+<script src="js/storage.js"></script><script src="js/sound.js"></script><script src="js/rules.js"></script>
+<script src="js/player.js"></script><script src="js/dice.js"></script><script src="js/ai.js"></script>
+<script src="js/board.js"></script><script src="js/game.js"></script><script src="js/main.js"></script>
+</body></html>
